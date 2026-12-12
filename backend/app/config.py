@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 720
     MONGODB_URI: str = "mongodb://localhost:27017"
     MONGODB_DB: str = "cyber_sentinel_ai"
-    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173"
+    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,https://cyber-sentinel-ai-platform.vercel.app,https://cyber-sentinel-ai-platform-veeranagulan-bits-projects.vercel.app"
     DATA_DIR: Path = BASE_DIR / "data"
     MODEL_DIR: Path = Path(__file__).resolve().parent / "models"
     LLM_API_KEY: str = ""

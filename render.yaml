@@ -14,7 +14,7 @@ services:
       - key: MONGODB_DB
         value: cyber_sentinel_ai
       - key: CORS_ORIGINS
-        value: https://your-vercel-app.vercel.app,http://localhost:5173
+        value: https://cyber-sentinel-ai-platform.vercel.app,https://cyber-sentinel-ai-platform-veeranagulan-bits-projects.vercel.app,http://localhost:5173
       - key: ABUSEIPDB_API_KEY
         sync: false
       - key: LLM_API_KEY
