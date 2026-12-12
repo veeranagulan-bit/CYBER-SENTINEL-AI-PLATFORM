@@ -1,0 +1,86 @@
+{
+  "model_name": "CyberSentinel-Hybrid-XGBoost-RF",
+  "model_version": "2.4.0",
+  "algorithms": [
+    "XGBoost Classifier",
+    "Random Forest",
+    "Isolation Forest"
+  ],
+  "features": [
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "packet_count",
+    "bytes_per_packet",
+    "src_port",
+    "dst_port",
+    "protocol_num",
+    "syn_flag_ratio",
+    "failed_logins",
+    "unique_dst_ports",
+    "payload_entropy"
+  ],
+  "classes": [
+    "Brute Force",
+    "DDoS",
+    "Data Exfiltration",
+    "Malware C2",
+    "Normal",
+    "Port Scan"
+  ],
+  "training_samples": 2379,
+  "validation_samples": 671,
+  "metrics": {
+    "ensemble_accuracy": 1.0,
+    "ensemble_precision": 1.0,
+    "ensemble_recall": 1.0,
+    "ensemble_f1": 1.0,
+    "xgboost_accuracy": 1.0,
+    "rf_accuracy": 1.0,
+    "training_time_sec": 3.873
+  },
+  "feature_importances": {
+    "duration": 0.0629,
+    "src_bytes": 0.114,
+    "dst_bytes": 0.0191,
+    "packet_count": 0.154,
+    "bytes_per_packet": 0.001,
+    "src_port": 0.0008,
+    "dst_port": 0.0234,
+    "protocol_num": 0.0969,
+    "syn_flag_ratio": 0.0725,
+    "failed_logins": 0.1765,
+    "unique_dst_ports": 0.2035,
+    "payload_entropy": 0.0754
+  },
+  "benign_baseline": {
+    "mean": {
+      "duration": 5.9523,
+      "src_bytes": 9246.9064,
+      "dst_bytes": 22013.9285,
+      "packet_count": 58.1047,
+      "bytes_per_packet": 1083.067,
+      "src_port": 33137.2671,
+      "dst_port": 6936.0524,
+      "protocol_num": 11.6058,
+      "syn_flag_ratio": 0.1482,
+      "failed_logins": 0.4915,
+      "unique_dst_ports": 2.0139,
+      "payload_entropy": 4.1221
+    },
+    "std": {
+      "duration": 3.3795,
+      "src_bytes": 5129.6909,
+      "dst_bytes": 13065.6027,
+      "packet_count": 34.2344,
+      "bytes_per_packet": 1662.0465,
+      "src_port": 18315.7747,
+      "dst_port": 9592.8721,
+      "protocol_num": 5.5019,
+      "syn_flag_ratio": 0.0766,
+      "failed_logins": 0.5002,
+      "unique_dst_ports": 0.8148,
+      "payload_entropy": 0.9257
+    }
+  }
+}

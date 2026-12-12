@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: cyber-sentinel-ai-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: cyber_sentinel_ai
+      - key: CORS_ORIGINS
+        value: https://your-vercel-app.vercel.app,http://localhost:5173
+      - key: ABUSEIPDB_API_KEY
+        sync: false
+      - key: LLM_API_KEY
+        sync: false

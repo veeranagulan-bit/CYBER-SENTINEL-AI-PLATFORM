@@ -1,0 +1,26 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017
+      - MONGODB_DB=cyber_sentinel_ai
+      - CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+      - SECRET_KEY=change-this-in-production
+    depends_on:
+      - mongodb
+
+volumes:
+  mongo_data:

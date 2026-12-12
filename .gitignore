@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+backend/.venv/
+backend/.env
+backend/certs/
+backend/data/*.db
+backend/data/transfers/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+*.tsbuildinfo
+.vercel/
+
+# OS / Logs
+.DS_Store
+Thumbs.db
+*.log
